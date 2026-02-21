@@ -49,7 +49,7 @@ public class GlobalExceptionHandler {
         @ExceptionHandler(RuntimeException.class)
         public ResponseEntity<ApiResponse<String>> handelRunrtrmeException(RuntimeException ex) {
                 ApiResponse<String> response = new ApiResponse<String>(false, ex.getMessage(), null);
-                return ResponseEntity.badRequest().body(response);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
         }
 
         @ExceptionHandler(DataIntegrityViolationException.class)
